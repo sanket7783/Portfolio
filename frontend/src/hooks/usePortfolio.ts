@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Profile, Experience, Project, Skills, Education } from '../types';
-import { portfolioApi } from '../services/api';
+import { portfolioData } from '../data/portfolioData';
 
 export const usePortfolio = () => {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -32,66 +32,46 @@ export const usePortfolio = () => {
   });
 
   useEffect(() => {
-    const fetchProfile = async () => {
+    // Simulate loading delay for better UX
+    const loadData = async () => {
       try {
-        const data = await portfolioApi.getProfile();
-        setProfile(data);
+        // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        setProfile(portfolioData.profile);
+        setExperience(portfolioData.experience);
+        setProjects(portfolioData.projects);
+        setSkills(portfolioData.skills);
+        setEducation(portfolioData.education);
+        
+        // Set all loading states to false
+        setLoading({
+          profile: false,
+          experience: false,
+          projects: false,
+          skills: false,
+          education: false,
+        });
       } catch (err) {
-        setError(prev => ({ ...prev, profile: err as Error }));
-      } finally {
-        setLoading(prev => ({ ...prev, profile: false }));
+        setError({
+          profile: err as Error,
+          experience: err as Error,
+          projects: err as Error,
+          skills: err as Error,
+          education: err as Error,
+        });
+        
+        setLoading({
+          profile: false,
+          experience: false,
+          projects: false,
+          skills: false,
+          education: false,
+        });
       }
     };
 
-    const fetchExperience = async () => {
-      try {
-        const data = await portfolioApi.getExperience();
-        setExperience(data);
-      } catch (err) {
-        setError(prev => ({ ...prev, experience: err as Error }));
-      } finally {
-        setLoading(prev => ({ ...prev, experience: false }));
-      }
-    };
-
-    const fetchProjects = async () => {
-      try {
-        const data = await portfolioApi.getProjects();
-        setProjects(data);
-      } catch (err) {
-        setError(prev => ({ ...prev, projects: err as Error }));
-      } finally {
-        setLoading(prev => ({ ...prev, projects: false }));
-      }
-    };
-
-    const fetchSkills = async () => {
-      try {
-        const data = await portfolioApi.getSkills();
-        setSkills(data);
-      } catch (err) {
-        setError(prev => ({ ...prev, skills: err as Error }));
-      } finally {
-        setLoading(prev => ({ ...prev, skills: false }));
-      }
-    };
-
-    const fetchEducation = async () => {
-      try {
-        const data = await portfolioApi.getEducation();
-        setEducation(data);
-      } catch (err) {
-        setError(prev => ({ ...prev, education: err as Error }));
-      } finally {
-        setLoading(prev => ({ ...prev, education: false }));
-      }
-    };
-
-    fetchProfile();
-    fetchExperience();
-    fetchProjects();
-    fetchSkills();
-    fetchEducation();
+    loadData();
   }, []);
 
   const isLoading = Object.values(loading).some(Boolean);

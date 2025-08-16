@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
-import { contactApi } from '../services/api';
 import { ContactForm as ContactFormType } from '../types';
 
 const Contact: React.FC = () => {
@@ -29,13 +28,18 @@ const Contact: React.FC = () => {
     setStatus({ type: 'loading', message: 'Sending message...' });
 
     try {
-      const response = await contactApi.submitContact(formData);
-      if (response.success) {
-        setStatus({ type: 'success', message: response.message });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        setStatus({ type: 'error', message: response.message });
-      }
+      // Simulate form submission delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // For demo purposes, we'll just show success
+      // In a real implementation, you could use a service like Formspree or EmailJS
+      setStatus({ type: 'success', message: 'Thank you for your message! I\'ll get back to you soon.' });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      
+      // Reset success message after 5 seconds
+      setTimeout(() => {
+        setStatus({ type: 'idle', message: '' });
+      }, 5000);
     } catch (error) {
       setStatus({ type: 'error', message: 'Failed to send message. Please try again.' });
     }

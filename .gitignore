@@ -62,35 +62,10 @@ jspm_packages/
 # Yarn Integrity file
 .yarn-integrity
 
-# Java
-*.class
-*.jar
-*.war
-*.ear
+# Build artifacts
 *.zip
 *.tar.gz
 *.rar
-
-# Maven
-target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
-
-# Spring Boot
-*.log
-application-*.properties
-application-*.yml
-
-# H2 Database
-*.db
-*.trace.db
 
 # IDE
 .idea/
@@ -99,7 +74,6 @@ application-*.yml
 *.iws
 .settings/
 .project
-.classpath
 
 # Temporary files
 *.tmp

@@ -5,7 +5,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
-import Skills from './components/Skills';
+import InteractiveSkills from './components/InteractiveSkills';
 import Contact from './components/Contact';
 import { usePortfolio } from './hooks/usePortfolio';
 
@@ -62,7 +62,7 @@ function App() {
           <About profile={profile} />
           <Experience experience={experience} loading={loading.experience} />
           <Projects projects={projects} loading={loading.projects} />
-          <Skills skills={skills} loading={loading.skills} />
+          <InteractiveSkills skills={skills} loading={loading.skills} />
           <Contact />
         </motion.div>
       </AnimatePresence>
